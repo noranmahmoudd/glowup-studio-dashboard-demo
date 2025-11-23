@@ -1,0 +1,99 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>GlowUp Studio — Add-ons Analysis Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:20px; background:#f7f8fb; color:#111}
+    header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 6px 18px rgba(18,30,60,0.06);}
+    .kpis{display:flex;gap:12px;margin-bottom:18px}
+    .kpi{flex:1;padding:12px;border-radius:8px;background:linear-gradient(180deg,#ffffff,#fbfdff);text-align:center}
+    .kpi h3{margin:0;font-size:18px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    footer{margin-top:18px;font-size:13px;color:#666}
+    .muted{color:#666;font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="width:58px;height:58px;border-radius:8px;background:#ff69b4;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">GU</div>
+    <div>
+      <h1 style="margin:0;font-size:20px">GlowUp Studio — Add-ons Dashboard</h1>
+      <div class="muted">Focus: Promote premium add-ons & analyze service combinations</div>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi card">
+      <h3>Total Add-on Revenue</h3>
+      <div style="font-size:22px;font-weight:700;margin-top:8px">$12,450</div>
+      <div class="muted">Last 30 days</div>
+    </div>
+    <div class="kpi card">
+      <h3>Top Add-on Uptake</h3>
+      <div style="font-size:22px;font-weight:700;margin-top:8px">Luxury Facial</div>
+      <div class="muted">Most purchased add-on</div>
+    </div>
+    <div class="kpi card">
+      <h3>Service Combo Rate</h3>
+      <div style="font-size:22px;font-weight:700;margin-top:8px">37%</div>
+      <div class="muted">Clients buying multiple services</div>
+    </div>
+    <div class="kpi card">
+      <h3>Average Add-ons per Client</h3>
+      <div style="font-size:22px;font-weight:700;margin-top:8px">1.8</div>
+      <div class="muted">Per visit</div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h3 style="margin-top:0">Add-ons Revenue by Type</h3>
+      <canvas id="addonRevenueChart" width="400" height="250"></canvas>
+      <div class="muted" style="margin-top:8px">Facial, Spa, Hair, Nails</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Most Frequent Service Combinations</h3>
+      <canvas id="comboChart" width="400" height="250"></canvas>
+      <div class="muted" style="margin-top:8px">Shows which services clients buy together</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Add-ons Uptake Trend</h3>
+      <canvas id="trendChart" width="400" height="250"></canvas>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Client Visits & Average Spend</h3>
+      <canvas id="spendChart" width="400" height="250"></canvas>
+    </div>
+  </div>
+
+  <footer class="card" style="margin-top:12px">
+    <strong>Insights & Actions</strong>
+    <ul>
+      <li>Promote high-margin add-ons during services with low uptake.</li>
+      <li>Bundle frequently purchased services to increase total spend.</li>
+      <li>Track client preferences to personalize offers during visits.</li>
+    </ul>
+    <div class="muted">Demo static dashboard. Connect your real booking & service data for live analysis.</div>
+  </footer>
+
+<script>
+const addonRevenueData = {labels:['Facial','Spa','Hair','Nails'], datasets:[{data:[5200,3000,2500,1750], backgroundColor:['#ff69b4','#ffb6c1','#db7093','#ffc0cb']}]};
+const comboData = {labels:['Facial+Spa','Hair+Nails','Facial+Hair','Spa+Nails'], datasets:[{data:[45,30,25,20], backgroundColor:['#ff69b4','#ffb6c1','#db7093','#ffc0cb']}]};
+const trendData = {labels:['Jul','Aug','Sep','Oct','Nov'], datasets:[{label:'Add-ons sold', data:[120,140,160,180,200], fill:false, borderWidth:2, borderColor:'#ff69b4'}]};
+const spendData = {labels:['Week1','Week2','Week3','Week4'], datasets:[{type:'bar', label:'Client Visits', data:[40,50,55,60], yAxisID:'A', backgroundColor:'#ffb6c1'},{type:'line', label:'Avg Spend ($)', data:[85,90,88,92], yAxisID:'B', fill:false, borderWidth:2, borderColor:'#ff69b4'}]};
+
+new Chart(document.getElementById('addonRevenueChart'), {type:'pie', data:addonRevenueData, options:{plugins:{legend:{position:'bottom'}}}});
+new Chart(document.getElementById('comboChart'), {type:'bar', data:comboData, options:{scales:{y:{beginAtZero:true}}}});
+new Chart(document.getElementById('trendChart'), {type:'line', data:trendData, options:{scales:{y:{beginAtZero:true}}}});
+new Chart(document.getElementById('spendChart'), {data:spendData, type:'bar', options:{scales:{A:{type:'linear', position:'left', beginAtZero:true}, B:{type:'linear', position:'right', beginAtZero:true}}}});
+</script>
+</body>
+</html>
